@@ -63,6 +63,23 @@ img{max-width:100%;display:block}
 .dor .virada p{margin:0;color:#fff;font-family:var(--serif);font-size:19px;line-height:1.5}
 /* audios */
 .aula{background:var(--off)}
+.audio-steps{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:-14px auto 26px;padding:0}
+.audio-steps li{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--linha);border-radius:var(--r-full);padding:7px 14px 7px 7px;font-size:14px;font-weight:600;color:var(--indigo);box-shadow:var(--sombra)}
+.audio-steps b{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--vermelho);color:#fff;font-size:12px}
+.player-head{display:grid;gap:12px;justify-items:center;margin-bottom:22px}
+.audio-start{border:none;cursor:pointer;font-family:var(--sans);font-size:18px;padding:16px 36px;width:auto;max-width:100%}
+.audio-hint{font-size:13.5px;color:var(--muted);text-align:center;margin:0}
+.player-head .progresso{width:100%;margin-bottom:0}
+.lesson{transition:border-color .2s ease,box-shadow .2s ease}
+.lesson.ativa{border-color:var(--vermelho);box-shadow:0 10px 32px rgba(188,0,45,.16)}
+.lesson.tocando .lesson-play{animation:lessonPulse 1.4s ease-out infinite}
+@keyframes lessonPulse{0%{box-shadow:0 8px 20px rgba(188,0,45,.30),0 0 0 0 rgba(188,0,45,.40)}100%{box-shadow:0 8px 20px rgba(188,0,45,.30),0 0 0 14px rgba(188,0,45,0)}}
+.audio-done{background:#fff;border:2px solid var(--sakura-escuro);border-radius:var(--r-lg);padding:26px 22px;text-align:center;box-shadow:var(--sombra-hover);margin-top:6px}
+.audio-done[hidden]{display:none}
+.audio-done .emoji{font-size:34px;line-height:1}
+.audio-done h3{font-family:var(--serif);font-size:22px;color:var(--indigo);margin:8px 0 8px;line-height:1.3}
+.audio-done p{color:var(--muted);font-size:15.5px;margin:0}
+@media(max-width:480px){.audio-start{font-size:16px;padding:15px 24px}}
 .progresso{background:#fff;border:1px solid var(--linha);border-radius:var(--r-lg);box-shadow:var(--sombra);padding:18px 20px;margin-bottom:22px}
 .progresso-top{display:flex;justify-content:space-between;align-items:baseline;font-size:14px;color:var(--muted);margin-bottom:10px}
 .progresso-top strong{font-family:var(--serif);font-size:19px;color:var(--indigo)}
@@ -228,11 +245,20 @@ footer p{margin-top:10px}
     <div class="center">
       <span class="section-label">Amostra grátis</span>
       <h2 class="section-title">Ouça e repita: sua primeira aula de japonês</h2>
-      <p class="section-subtitle">Toque no play, ouça a frase e repita em voz alta. São 10 frases que você vai usar todo dia no Japão — exatamente assim que as 300 estão organizadas dentro da Rota Japão.</p>
+      <p class="section-subtitle">Aperte o play principal e ouça as 10 frases em sequência, no automático — ou toque no play de cada frase para ouvir no manual. Repita em voz alta: são frases que você vai usar todo dia no Japão, exatamente assim que as 300 estão organizadas dentro da Rota Japão.</p>
     </div>
-    <div class="progresso">
-      <div class="progresso-top"><span>Seu progresso</span><span><strong id="contador">0</strong> de 10 frases ouvidas</span></div>
-      <div class="progresso-bar"><span id="progresso-fill"></span></div>
+    <ol class="audio-steps">
+      <li><b>1</b> Aperte para ouvir</li>
+      <li><b>2</b> Repita em voz alta</li>
+      <li><b>3</b> Acompanhe pela pronúncia escrita</li>
+    </ol>
+    <div class="player-head">
+      <button type="button" class="btn-cta audio-start" id="audio-start" aria-label="Ouvir as 10 frases em sequência, no automático">▶ Ouvir as 10 frases no automático</button>
+      <p class="audio-hint">Prefere no seu ritmo? Toque no play de cada frase, aqui embaixo.</p>
+      <div class="progresso" aria-live="polite">
+        <div class="progresso-top"><span>Seu progresso</span><span><strong id="contador">0</strong> de 10 frases ouvidas</span></div>
+        <div class="progresso-bar"><span id="progresso-fill"></span></div>
+      </div>
     </div>
     
       <article class="lesson" data-lesson>
@@ -385,6 +411,11 @@ footer p{margin-top:10px}
         </div>
         <audio preload="none" src="audios/amostra-10.mp3"></audio>
       </article>
+        <div class="audio-done" id="audio-done" hidden>
+      <div class="emoji" aria-hidden="true">🎉</div>
+      <h3>Parabéns! Você ouviu as 10 frases</h3>
+      <p>Você cumprimentou, agradeceu, pediu com educação e até se despediu do jeito certo. É assim, situação por situação, que as 300 frases da Rota Japão estão organizadas.</p>
+    </div>
     <p class="aula-fecho">Essas são 10. Dentro da Rota Japão são <strong>300 frases</strong>, organizadas por situação, para você achar a frase certa em segundos — sem procurar em lista infinita.</p>
     <a class="btn-cta" href="#planos">Quero as 300 frases</a>
     <p class="btn-sub"><strong>Compra 100% segura · 7 dias de garantia</strong></p>
@@ -727,43 +758,135 @@ footer p{margin-top:10px}
   var lessons=[].slice.call(document.querySelectorAll('[data-lesson]'));
   var contador=document.getElementById('contador');
   var fill=document.getElementById('progresso-fill');
-  var ouvidas=0;
-  function atualizar(){
-    contador.textContent=ouvidas;
-    fill.style.width=(ouvidas*10)+'%';
+  var startBtn=document.getElementById('audio-start');
+  var doneBox=document.getElementById('audio-done');
+  var player=new Audio();
+  player.preload='none';
+  var ouvidas={};
+  var totalOuvidas=0;
+  var atual=-1;
+  var modo=null; /* 'auto' = play principal em sequência | 'manual' = play do card */
+  var nextTimer=null;
+
+  function primeiraNaoOuvida(){
+    for(var i=0;i<lessons.length;i++){ if(!ouvidas[i]) return i; }
+    return 0;
   }
-  lessons.forEach(function(lesson){
-    var btn=lesson.querySelector('.lesson-play');
-    var audio=lesson.querySelector('audio');
-    var bar=lesson.querySelector('.lesson-bar span');
-    btn.addEventListener('click',function(){
-      if(audio.paused){
-        lessons.forEach(function(outra){
-          var a=outra.querySelector('audio');
-          if(a!==audio && !a.paused){a.pause();}
-          outra.classList.remove('tocando');
-        });
-        audio.play();
-        lesson.classList.add('tocando');
-      }else{
-        audio.pause();
-        lesson.classList.remove('tocando');
-      }
-    });
-    audio.addEventListener('timeupdate',function(){
-      if(audio.duration){bar.style.width=(audio.currentTime/audio.duration*100)+'%';}
-    });
-    audio.addEventListener('ended',function(){
-      lesson.classList.remove('tocando');
-      bar.style.width='100%';
-      if(!lesson.classList.contains('ouvida')){
-        lesson.classList.add('ouvida');
-        ouvidas++;
-        atualizar();
-      }
-    });
-    audio.addEventListener('pause',function(){lesson.classList.remove('tocando');});
+  function atualizarProgresso(){
+    contador.textContent=totalOuvidas;
+    fill.style.width=(totalOuvidas/lessons.length*100)+'%';
+    if(totalOuvidas===lessons.length && doneBox.hidden){ doneBox.hidden=false; }
+  }
+  function atualizarBotaoPrincipal(){
+    if(modo==='auto' && !player.paused){
+      startBtn.textContent='⏸ Pausar';
+    }else if(totalOuvidas===lessons.length && player.paused){
+      startBtn.textContent='↺ Ouvir de novo no automático';
+    }else if(modo==='auto' && atual>-1){
+      startBtn.textContent='▶ Continuar no automático (frase '+(atual+1)+')';
+    }else if(totalOuvidas>0 || atual>-1){
+      var proxima=(atual>-1 && !ouvidas[atual]) ? atual : primeiraNaoOuvida();
+      startBtn.textContent='▶ Ouvir no automático a partir da frase '+(proxima+1);
+    }else{
+      startBtn.textContent='▶ Ouvir as 10 frases no automático';
+    }
+  }
+  function rolarPara(lesson){
+    var r=lesson.getBoundingClientRect();
+    if(r.top<60 || r.bottom>window.innerHeight){
+      lesson.scrollIntoView({behavior:'smooth',block:'center'});
+    }
+  }
+  function tocar(i,novoModo){
+    clearTimeout(nextTimer);
+    modo=novoModo;
+    if(i===atual && player.src){
+      if(player.paused){ player.play(); }else{ player.pause(); }
+      atualizarBotaoPrincipal();
+      return;
+    }
+    if(atual>-1){ lessons[atual].classList.remove('ativa','tocando'); }
+    atual=i;
+    lessons[i].classList.add('ativa');
+    player.src=lessons[i].querySelector('audio').getAttribute('src');
+    var bar=lessons[i].querySelector('.lesson-bar span');
+    if(!ouvidas[i]){ bar.style.width='0'; }
+    player.play();
+    atualizarBotaoPrincipal();
+  }
+
+  player.addEventListener('play',function(){
+    if(atual>-1){ lessons[atual].classList.add('ativa','tocando'); }
+    atualizarBotaoPrincipal();
   });
+  player.addEventListener('pause',function(){
+    if(atual>-1){ lessons[atual].classList.remove('tocando'); }
+    atualizarBotaoPrincipal();
+  });
+  player.addEventListener('timeupdate',function(){
+    if(atual>-1 && player.duration){
+      lessons[atual].querySelector('.lesson-bar span').style.width=(player.currentTime/player.duration*100)+'%';
+    }
+  });
+  player.addEventListener('ended',function(){
+    if(atual<0) return;
+    var lesson=lessons[atual];
+    lesson.classList.remove('tocando');
+    lesson.querySelector('.lesson-bar span').style.width='100%';
+    if(!ouvidas[atual]){
+      ouvidas[atual]=true;
+      totalOuvidas++;
+      lesson.classList.add('ouvida');
+      atualizarProgresso();
+    }
+    if(modo==='auto' && atual<lessons.length-1){
+      var proxima=atual+1;
+      nextTimer=setTimeout(function(){
+        tocar(proxima,'auto');
+        rolarPara(lessons[proxima]);
+      },900);
+    }else{
+      var terminouTudo=(atual===lessons.length-1 && totalOuvidas===lessons.length);
+      modo=null;
+      atualizarBotaoPrincipal();
+      if(terminouTudo){ doneBox.scrollIntoView({behavior:'smooth',block:'center'}); }
+    }
+    atualizarBotaoPrincipal();
+  });
+
+  /* manual: play de cada card; interrompe o automático e assume o controle */
+  lessons.forEach(function(lesson,i){
+    lesson.querySelector('.lesson-play').addEventListener('click',function(){
+      tocar(i,'manual');
+    });
+  });
+
+  /* play principal: sequência automática, com pause/retomar */
+  startBtn.addEventListener('click',function(){
+    if(modo==='auto' && !player.paused){ player.pause(); return; }
+    if(modo==='auto' && atual>-1 && player.src && !ouvidas[atual]){ player.play(); return; }
+    if(modo==='manual' && atual>-1 && player.src && !ouvidas[atual]){
+      modo='auto';
+      if(player.paused){ player.play(); }
+      atualizarBotaoPrincipal();
+      return;
+    }
+    if(totalOuvidas===lessons.length){
+      ouvidas={}; totalOuvidas=0; atual=-1;
+      lessons.forEach(function(l){
+        l.classList.remove('ouvida','ativa','tocando');
+        l.querySelector('.lesson-bar span').style.width='0';
+      });
+      doneBox.hidden=true;
+      atualizarProgresso();
+    }
+    var inicio=primeiraNaoOuvida();
+    tocar(inicio,'auto');
+    rolarPara(lessons[inicio]);
+  });
+
+  atualizarProgresso();
+  atualizarBotaoPrincipal();
 
   var botoes=[].slice.call(document.querySelectorAll('.toggle button'));
   botoes.forEach(function(b){

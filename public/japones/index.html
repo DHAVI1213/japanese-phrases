@@ -178,6 +178,8 @@ img{max-width:100%;display:block}
 .toggle button.ativo{background:var(--indigo);color:#fff}
 #planos .container{max-width:900px}
 .planos-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:stretch}
+.planos-grid.modo-imprimir{grid-template-columns:minmax(0,460px);justify-content:center}
+.planos-grid.modo-imprimir .plano.basico{display:none}
 .plano{background:#fff;border:1.5px solid var(--linha);border-radius:24px;box-shadow:var(--sombra);padding:28px 24px;position:relative;display:flex;flex-direction:column;min-width:0}
 .plano ul{flex:1}
 @media(max-width:759px){
@@ -194,6 +196,11 @@ img{max-width:100%;display:block}
 .plano li::before{left:2px}
 .plano .btn-cta{font-size:15px;padding:14px 8px}
 .plano .btn-sub{font-size:11.5px}
+.planos-grid.modo-imprimir .plano{padding:26px 20px 22px}
+.planos-grid.modo-imprimir .plano h3{font-size:24px}
+.planos-grid.modo-imprimir .plano-preco{font-size:46px}
+.planos-grid.modo-imprimir .plano li{font-size:14.5px;padding:9px 0 9px 28px}
+.planos-grid.modo-imprimir .plano-selo{font-size:11px;padding:7px 14px;top:-14px}
 }
 .plano.premium{border-color:var(--vermelho);background:linear-gradient(180deg,#FFF3F6,#fff 42%);box-shadow:0 18px 44px rgba(188,0,45,.16)}
 .plano-selo{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--vermelho);color:#fff;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:7px 16px;border-radius:var(--r-full);white-space:nowrap;box-shadow:0 8px 18px rgba(188,0,45,.35)}
@@ -708,9 +715,9 @@ footer p{margin-top:10px}
 
     <div class="planos-grid">
     <article class="plano premium">
-      <span class="plano-selo">★ Mais escolhido</span>
-      <h3>Premium</h3>
-      <p class="plano-formato"><span data-formato-texto>Digital</span> · PDF de bolso + áudios</p>
+      <span class="plano-selo" data-plano-selo>★ Mais escolhido</span>
+      <h3 data-plano-titulo>Premium</h3>
+      <p class="plano-formato"><span data-formato-texto>Digital</span> · <span data-plano-detalhe>PDF de bolso + áudios</span></p>
       <p class="plano-ancora">De <s>R$ 114,90</s> por</p>
       <p class="plano-preco"><small>R$</small> <span data-preco-premium>29,90</span></p>
       <p class="plano-unico">pagamento único · acesso vitalício</p>
@@ -722,13 +729,13 @@ footer p{margin-top:10px}
         <li>Bônus 3: +200 Frases Extras</li>
         <li>Bônus 4: Roteiro de 14 Dias</li>
         <li>Bônus 5: Frases de Anime e Cultura Pop</li>
-        <li>PDF de bolso para celular + versão para imprimir</li>
+        <li data-plano-item-formato>PDF de bolso para celular + versão para imprimir</li>
       </ul>
-      <a class="btn-cta" href="#checkout-pendente">Quero o Premium</a>
+      <a class="btn-cta" href="#checkout-pendente" data-plano-botao>Quero o Premium</a>
       <p class="btn-sub">300 frases + áudios + 5 bônus<br><strong>Compra 100% segura · 7 dias de garantia</strong></p>
     </article>
 
-    <article class="plano">
+    <article class="plano basico">
       <h3>Básico</h3>
       <p class="plano-formato"><span data-formato-texto>Digital</span> · PDF de bolso</p>
       <p class="plano-ancora">De <s>R$ 47,90</s> por</p>
@@ -948,13 +955,24 @@ footer p{margin-top:10px}
     b.addEventListener('click',function(){
       botoes.forEach(function(x){x.classList.remove('ativo');});
       b.classList.add('ativo');
+      var imprimir=b.getAttribute('data-formato')==='Para imprimir em casa';
       document.querySelectorAll('[data-formato-texto]').forEach(function(el){
         el.textContent=b.getAttribute('data-formato');
       });
+      var grade=document.querySelector('.planos-grid');
+      if(grade){grade.classList.toggle('modo-imprimir',imprimir);}
       var precoPremium=document.querySelector('[data-preco-premium]');
-      if(precoPremium){
-        precoPremium.textContent=(b.getAttribute('data-formato')==='Para imprimir em casa')?'45,90':'29,90';
-      }
+      if(precoPremium){precoPremium.textContent=imprimir?'45,90':'29,90';}
+      var titulo=document.querySelector('[data-plano-titulo]');
+      if(titulo){titulo.textContent=imprimir?'Para Imprimir':'Premium';}
+      var selo=document.querySelector('[data-plano-selo]');
+      if(selo){selo.textContent=imprimir?'★ Plano completo':'★ Mais escolhido';}
+      var detalhe=document.querySelector('[data-plano-detalhe]');
+      if(detalhe){detalhe.textContent=imprimir?'material completo + áudios':'PDF de bolso + áudios';}
+      var itemFormato=document.querySelector('[data-plano-item-formato]');
+      if(itemFormato){itemFormato.textContent=imprimir?'Versão formatada para imprimir em casa + PDF de bolso':'PDF de bolso para celular + versão para imprimir';}
+      var botaoPlano=document.querySelector('[data-plano-botao]');
+      if(botaoPlano){botaoPlano.textContent=imprimir?'Quero o Para Imprimir':'Quero o Premium';}
     });
   });
 

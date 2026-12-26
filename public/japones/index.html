@@ -118,6 +118,29 @@ img{max-width:100%;display:block}
 .station-phrase{font-weight:700;color:var(--vermelho);margin-top:3px}
 .station-pt{color:var(--muted);font-size:15px}
 .station-etq{background:var(--sakura-suave);border-radius:var(--r-md);padding:9px 13px;font-size:14px;color:var(--indigo);margin-top:8px}
+/* dentro — previa do material igual ao frances: secao escura + carrossel infinito arrastavel */
+.dentro{background:linear-gradient(180deg,#141F38 0%,var(--indigo) 55%,var(--indigo-2) 100%);color:#C9D5EA;overflow:hidden}
+.dentro .section-label{background:rgba(244,169,192,.18);color:var(--sakura)}
+.dentro .section-title{color:#fff}
+.dentro .section-title .title-jp{display:block;font-size:19px;color:var(--sakura);margin-top:8px;letter-spacing:.02em}
+.dentro .section-subtitle{color:#AFC0DC}
+.dentro .section-subtitle strong{color:#fff}
+.preview-carousel{width:100vw;max-width:100vw;position:relative;left:50%;transform:translateX(-50%);overflow:hidden;padding:24px 0;cursor:grab;touch-action:pan-y}
+.preview-carousel.grabbing{cursor:grabbing}
+.carousel-track{display:flex;width:max-content;will-change:transform;user-select:none;-webkit-user-select:none}
+.carousel-group{display:flex;gap:20px;padding-right:20px;flex-shrink:0}
+.carousel-slide{min-width:360px;max-width:360px;background:#fff;border:5px solid #fff;border-radius:var(--r-md);box-shadow:0 10px 30px rgba(0,0,0,.35);overflow:hidden;transition:transform .3s ease,box-shadow .3s ease}
+.carousel-slide:hover{transform:translateY(-6px);box-shadow:0 15px 35px rgba(0,0,0,.45)}
+.carousel-slide img{width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;display:block}
+.carousel-caption{padding:12px 16px 14px;text-align:left}
+.carousel-caption strong{display:block;font-family:var(--serif);font-size:16.5px;color:var(--indigo);line-height:1.3}
+.carousel-caption span{font-size:13.5px;color:var(--muted);line-height:1.45}
+.dentro .btn-sub{color:#AFC0DC}
+.dentro .btn-sub strong{color:#fff}
+.dentro .estacoes{margin-top:44px}
+.dentro .station-body{background:#fff;border-radius:var(--r-lg);padding:16px 18px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+@media (max-width:768px){.carousel-slide{min-width:280px;max-width:280px;border-width:4px}.carousel-group{gap:16px;padding-right:16px}}
+@media (max-width:480px){.carousel-slide{min-width:250px;max-width:250px;border-width:3px}.carousel-group{gap:12px;padding-right:12px}}
 /* kit / checklist */
 .kit{background:var(--off)}
 .checklist{display:grid;gap:12px;margin-top:6px}
@@ -422,14 +445,26 @@ footer p{margin-top:10px}
   </div>
 </section>
 
-<section class="section">
+<section class="section dentro">
   <div class="container">
     <div class="center">
-      <span class="section-label">O mecanismo</span>
-      <h2 class="section-title">Veja como o material é por dentro</h2>
-      <p class="section-subtitle">Frases por Estação: nada de gramática solta nem lista aleatória da internet. São <strong>12 estações</strong>, na ordem em que a viagem acontece, com <strong>25 frases em cada uma</strong> — frase, pronúncia escrita do jeito que um brasileiro lê, tradução e a etiqueta da situação.</p>
+      <span class="section-label">中身 nakami · O material por dentro</span>
+      <h2 class="section-title">Veja como o material é por dentro<span class="title-jp">見て! mite!</span></h2>
+      <p class="section-subtitle">Frases por Estação: nada de gramática solta nem lista aleatória da internet. São <strong>12 estações</strong>, na ordem em que a viagem acontece, com <strong>25 frases em cada uma</strong> — frase, pronúncia escrita do jeito que um brasileiro lê, tradução e a etiqueta da situação. Arraste para ver as páginas por dentro:</p>
     </div>
-    <div class="foto-card"><img src="imagens/bonus3-frases.webp" alt="Cartões de frases japonesas legíveis na mão em rua de Kyoto" loading="lazy" width="1000" height="750"></div>
+    <div class="preview-carousel">
+      <div class="carousel-track">
+        <!-- Edite só este grupo: o segundo grupo é duplicado automaticamente pelo script -->
+        <div class="carousel-group">
+          <div class="carousel-slide"><img src="imagens/dentro-estacao-01.webp" alt="Página interna da Rota Japão: Estação 1 · Aeroporto, frases com pronúncia e tradução" loading="lazy" width="1000" height="750"><div class="carousel-caption"><strong>Estação 1 · Aeroporto</strong><span>Chegar, passar na imigração e achar o câmbio sem travar.</span></div></div>
+          <div class="carousel-slide"><img src="imagens/dentro-estacao-02.webp" alt="Página interna da Rota Japão: Estação 2 · Trem e metrô, frases com pronúncia e tradução" loading="lazy" width="1000" height="750"><div class="carousel-caption"><strong>Estação 2 · Trem e metrô</strong><span>Plataforma, preço e próxima estação sem depender do tradutor.</span></div></div>
+          <div class="carousel-slide"><img src="imagens/dentro-estacao-03.webp" alt="Página interna da Rota Japão: Estação 3 · Hotel, frases com pronúncia e tradução" loading="lazy" width="1000" height="750"><div class="carousel-caption"><strong>Estação 3 · Hotel</strong><span>Check-in, Wi-Fi e café da manhã resolvidos na recepção.</span></div></div>
+          <div class="carousel-slide"><img src="imagens/dentro-estacao-04.webp" alt="Página interna da Rota Japão: Estação 4 · Restaurante, frases com pronúncia e tradução" loading="lazy" width="1000" height="750"><div class="carousel-caption"><strong>Estação 4 · Restaurante</strong><span>Pedir recomendação, elogiar a comida e fechar a conta.</span></div></div>
+          <div class="carousel-slide"><img src="imagens/dentro-estacao-05.webp" alt="Página interna da Rota Japão: Estação 6 · Templos, frases com pronúncia e tradução" loading="lazy" width="1000" height="750"><div class="carousel-caption"><strong>Estação 6 · Templos</strong><span>Pedir foto e circular com respeito nos lugares sagrados.</span></div></div>
+          <div class="carousel-slide"><img src="imagens/dentro-estacao-06.webp" alt="Página interna da Rota Japão: Estação 8 · Emergência, frases com pronúncia e tradução" loading="lazy" width="1000" height="750"><div class="carousel-caption"><strong>Estação 8 · Emergência</strong><span>Pedir ajuda e achar hospital ou polícia quando precisar.</span></div></div>
+        </div>
+      </div>
+    </div>
     <div class="estacoes">
     
       <article class="station">
@@ -904,6 +939,40 @@ footer p{margin-top:10px}
       item.classList.toggle('aberto');
     });
   });
+  /* ---------- Carrossel infinito arrastavel da previa (igual ao frances) ---------- */
+  var makeDraggableMarquee=function(carouselSel,trackSel,groupSel,durationSeconds){
+    var carousel=document.querySelector(carouselSel);
+    if(!carousel) return;
+    var track=carousel.querySelector(trackSel);
+    var firstGroup=track.querySelector(groupSel);
+    if(!firstGroup) return;
+    var clone=firstGroup.cloneNode(true);
+    clone.setAttribute('aria-hidden','true');
+    track.appendChild(clone);
+    var x=0,dragging=false,startX=0,prevX=0,last=performance.now();
+    var groupWidth=function(){return firstGroup.offsetWidth;};
+    var speed=function(){return groupWidth()/(durationSeconds*60);};
+    var wrap=function(){var l=groupWidth(); if(x>0)x-=l; else if(Math.abs(x)>=l)x+=l;};
+    var tick=function(now){
+      var scale=(now-last)/16.67||1; last=now;
+      if(!dragging){x-=speed()*scale; wrap(); track.style.transform='translate3d('+x+'px,0,0)';}
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+    track.querySelectorAll('img').forEach(function(img){img.addEventListener('dragstart',function(e){e.preventDefault();});});
+    var pos=function(e){return e.type.indexOf('touch')===0?e.touches[0].clientX:e.clientX;};
+    var start=function(e){dragging=true; startX=pos(e); prevX=x; carousel.classList.add('grabbing');};
+    var move=function(e){if(!dragging)return; x=prevX+(pos(e)-startX); wrap(); track.style.transform='translate3d('+x+'px,0,0)';};
+    var end=function(){dragging=false; carousel.classList.remove('grabbing');};
+    track.addEventListener('mousedown',start);
+    window.addEventListener('mousemove',move);
+    window.addEventListener('mouseup',end);
+    track.addEventListener('touchstart',start,{passive:true});
+    track.addEventListener('touchmove',move,{passive:true});
+    track.addEventListener('touchend',end);
+  };
+  makeDraggableMarquee('.preview-carousel','.carousel-track','.carousel-group',55);
+
 })();
 </script>
 </body>

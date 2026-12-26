@@ -108,14 +108,29 @@ img{max-width:100%;display:block}
 .check-ic{flex:0 0 auto;width:30px;height:30px;border-radius:50%;background:var(--sakura-suave);color:var(--vermelho);font-weight:800;display:flex;align-items:center;justify-content:center;font-size:15px}
 .check-item h3{font-size:16.5px;color:var(--indigo);line-height:1.3}
 .check-item p{color:var(--muted);font-size:15px}
-/* bonus */
-.bonus-grid{display:grid;gap:22px}
-.bonus-card{background:#fff;border:1px solid var(--linha);border-radius:22px;overflow:hidden;box-shadow:var(--sombra)}
-.bonus-card img{width:100%;aspect-ratio:5/3.1;object-fit:cover}
-.bonus-body{padding:20px 22px 24px}
-.bonus-kicker{font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--sakura-escuro);margin-bottom:6px}
-.bonus-body h3{font-family:var(--serif);font-size:22px;color:var(--indigo);line-height:1.25;margin-bottom:8px}
-.bonus-body p{color:var(--muted);font-size:15.5px}
+/* bonus — mesma apresentacao da pagina de frances, paleta sakura */
+.bonus-dark{background:linear-gradient(180deg,#141F38 0%,var(--indigo) 100%);color:#C9D5EA;border-top:1px solid rgba(244,169,192,.25);border-bottom:1px solid rgba(244,169,192,.25)}
+.bonus-dark .section-label{background:rgba(244,169,192,.18);color:var(--sakura)}
+.bonus-dark .section-title{color:#fff}
+.bonus-dark .section-title .hl{background:var(--vermelho);color:#fff;padding:2px 10px;border-radius:8px;box-shadow:0 3px 0 var(--vermelho-escuro)}
+.bonus-dark .section-subtitle{color:#AFC0DC}
+.bonus-dark .section-subtitle strong{color:#fff}
+.bonuses-container{display:flex;flex-direction:column;gap:20px;margin-top:40px}
+.bonus-card{background:#22335A;border:1px solid #2C4470;border-radius:var(--r-lg);padding:32px;display:flex;flex-direction:column;gap:16px;align-items:flex-start;box-shadow:0 4px 24px rgba(20,31,56,.35);transition:transform .2s,box-shadow .2s;text-align:left}
+.bonus-card:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(20,31,56,.45)}
+.bonus-image-wrapper{width:100%;flex-shrink:0}
+.bonus-image-wrapper img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:var(--r-md);box-shadow:0 4px 16px rgba(20,31,56,.35);display:block}
+.bonus-badge{display:inline-block;background:var(--sakura);color:var(--indigo);font-size:11px;font-weight:800;padding:3px 10px;border-radius:var(--r-full);letter-spacing:1px;text-transform:uppercase;margin-bottom:10px}
+.card-jp{display:block;font-size:1.25rem;color:var(--sakura);margin-bottom:6px}
+.card-jp .pron{display:block;font-size:.75rem;color:#AFC0DC;margin-top:2px;font-style:normal}
+.bonus-title{font-size:1.35rem;color:#fff;font-weight:800;margin-bottom:8px;line-height:1.3}
+.bonus-destaque{font-weight:700;color:#fff;margin-bottom:6px;font-size:.95rem}
+.bonus-desc{font-size:.95rem;color:#C9D5EA;margin-bottom:14px}
+.bonus-value-row{display:flex;align-items:center;gap:10px;margin-top:auto}
+.bonus-value-original{font-size:13px;color:#8FA3BD;text-decoration:line-through}
+.bonus-value-free{font-size:12px;font-weight:800;background:var(--sakura);color:var(--indigo);padding:2px 10px;border-radius:var(--r-full)}
+@media(min-width:600px){.bonuses-container{flex-direction:row;flex-wrap:wrap;justify-content:center}.bonus-card{flex:1 1 calc(50% - 20px);max-width:calc(50% - 20px);min-width:250px}}
+@media(min-width:900px){.bonus-card{flex:1 1 calc(33.33% - 20px);max-width:calc(33.33% - 20px)}}
 /* planos */
 .planos{background:linear-gradient(180deg,var(--off),#fff)}
 .toggle{display:flex;background:#fff;border:1px solid var(--linha);border-radius:var(--r-full);padding:5px;box-shadow:var(--sombra);max-width:440px;margin:0 auto 30px}
@@ -170,8 +185,6 @@ footer p{margin-top:10px}
   .section{padding:76px 0}
   .hero h1{font-size:44px}
   .section-title{font-size:36px}
-  .bonus-grid{grid-template-columns:1fr 1fr}
-  .bonus-card:first-child{grid-column:1/-1}
   .entrega-grid{grid-template-columns:repeat(3,1fr)}
   .sticky-cta{max-width:680px;margin:0 auto;border-radius:20px 20px 0 0}
 }
@@ -385,7 +398,7 @@ footer p{margin-top:10px}
       <h2 class="section-title">Veja como o material é por dentro</h2>
       <p class="section-subtitle">Frases por Estação: nada de gramática solta nem lista aleatória da internet. São <strong>12 estações</strong>, na ordem em que a viagem acontece, com <strong>25 frases em cada uma</strong> — frase, pronúncia escrita do jeito que um brasileiro lê, tradução e a etiqueta da situação.</p>
     </div>
-    <div class="foto-card"><img src="imagens/bonus3-frases.webp" alt="Cards de frases da Rota Japão em vermelho, rosa sakura e índigo" loading="lazy" width="900" height="720"></div>
+    <div class="foto-card"><img src="imagens/bonus3-frases.webp" alt="Cartões de frases japonesas legíveis na mão em rua de Kyoto" loading="lazy" width="1000" height="750"></div>
     <div class="estacoes">
     
       <article class="station">
@@ -522,7 +535,7 @@ footer p{margin-top:10px}
       <h2 class="section-title">Estude no tablet, no celular ou impresso</h2>
       <p class="section-subtitle">O material foi feito para acompanhar a viagem: abre rápido no celular, funciona offline depois de baixar e pode ser impresso em casa, estação por estação.</p>
     </div>
-    <div class="foto-card"><img src="imagens/kit-premium.webp" alt="Kit Rota Japão no tablet, no celular e em cartões impressos" loading="lazy" width="900" height="720"></div>
+    <div class="foto-card"><img src="imagens/kit-premium.webp" alt="Material da Rota Japão aberto de verdade: estações e frases legíveis, mão apontando com caneta" loading="lazy" width="1000" height="750"></div>
     <h2 class="section-title" style="font-size:27px">O que você vai encontrar dentro do Kit</h2>
     <div class="checklist">
       <div class="check-item"><span class="check-ic">✓</span><div><h3>300 frases em 12 estações</h3><p>Do aeroporto à despedida, na ordem da viagem. 25 frases por situação real.</p></div></div>
@@ -536,55 +549,63 @@ footer p{margin-top:10px}
   </div>
 </section>
 
-<section class="section">
+<section class="section bonus-dark">
   <div class="container">
     <div class="center">
-      <span class="section-label">Só no Premium</span>
-      <h2 class="section-title">Você também recebe 5 bônus</h2>
-      <p class="section-subtitle">Quem escolhe o plano Premium recebe, além das 300 frases com áudios completos, estes cinco materiais:</p>
+      <span class="section-label">ボーナス bōnasu · Bônus Exclusivos</span>
+      <h2 class="section-title">Você também recebe 5 bônus <span class="hl">especiais</span></h2>
+      <p class="section-subtitle">Aceleradores da viagem inclusos de graça no <strong>Plano Premium</strong>.</p>
     </div>
-    <div class="bonus-grid">
-    
-      <article class="bonus-card">
-        <img src="imagens/bonus1-etiqueta.webp" alt="Guia de Etiqueta do Gaijin Bem-Vindo" loading="lazy" width="900" height="720">
-        <div class="bonus-body">
-          <p class="bonus-kicker">Bônus 1 · só no Premium</p>
-          <h3>Guia de Etiqueta do Gaijin Bem-Vindo</h3>
-          <p>O que fazer e o que nunca fazer no Japão: gorjeta, hashis, onsen, fila, silêncio no trem, reverência. O manual do visitante bem recebido em todo lugar.</p>
-        </div>
-      </article>
-      <article class="bonus-card">
-        <img src="imagens/bonus2-kanji.webp" alt="Kanji de Sobrevivência" loading="lazy" width="900" height="720">
-        <div class="bonus-body">
-          <p class="bonus-kicker">Bônus 2 · só no Premium</p>
-          <h3>Kanji de Sobrevivência</h3>
-          <p>Reconheça as placas que importam — saída, banheiro, entrada, proibido, estações — sem estudar o alfabeto inteiro. Ler o ambiente muda a viagem.</p>
-        </div>
-      </article>
-      <article class="bonus-card">
-        <img src="imagens/bonus3-frases.webp" alt="+200 Frases Extras" loading="lazy" width="900" height="720">
-        <div class="bonus-body">
-          <p class="bonus-kicker">Bônus 3 · só no Premium</p>
-          <h3>+200 Frases Extras</h3>
-          <p>Situações fora do roteiro básico: correio, salão, academia, conversa mais longa. Para quem quer ir além do essencial.</p>
-        </div>
-      </article>
-      <article class="bonus-card">
-        <img src="imagens/bonus4-roteiro14.webp" alt="Roteiro de 14 Dias" loading="lazy" width="900" height="720">
-        <div class="bonus-body">
-          <p class="bonus-kicker">Bônus 4 · só no Premium</p>
-          <h3>Roteiro de 14 Dias</h3>
-          <p>Plano curto de preparação até a viagem: 15 minutos por dia, estação por estação, para chegar lá já falando as frases sem ler.</p>
-        </div>
-      </article>
-      <article class="bonus-card">
-        <img src="imagens/bonus5-anime.webp" alt="Frases de Anime e Cultura Pop" loading="lazy" width="900" height="720">
-        <div class="bonus-body">
-          <p class="bonus-kicker">Bônus 5 · só no Premium</p>
-          <h3>Frases de Anime e Cultura Pop</h3>
-          <p>O que os personagens dizem de verdade — e o que é só exagero de anime. Para entender as referências e se divertir com isso.</p>
-        </div>
-      </article>
+    <div class="bonuses-container">
+      <div class="bonus-card">
+        <div class="bonus-image-wrapper"><img src="imagens/bonus1-etiqueta.webp" alt="Imagem do Bônus 1: Guia de Etiqueta aberto com as regras do Japão" width="1000" height="750" loading="lazy"></div>
+        <span class="bonus-badge">Bônus #1 · ボーナス</span>
+        <span class="card-jp">マナー<em class="pron">manā · etiqueta</em></span>
+        <h3 class="bonus-title">Guia de Etiqueta do Gaijin Bem-Vindo</h3>
+        <p class="bonus-destaque">🙇 O que Fazer (e o que Nunca Fazer) no Japão</p>
+        <p class="bonus-desc">Gorjeta, hashis, onsen, fila, silêncio no trem, reverência: o manual do visitante bem recebido em todo lugar, para não ofender tentando ser educado.</p>
+        <div class="bonus-value-row"><span class="bonus-value-original">De R$ 27</span><span class="bonus-value-free">GRÁTIS · 無料</span></div>
+      </div>
+      <div class="bonus-card">
+        <div class="bonus-image-wrapper"><img src="imagens/bonus2-kanji.webp" alt="Imagem do Bônus 2: placas de estação no Japão com saída, entrada e banheiro" width="1000" height="750" loading="lazy"></div>
+        <span class="bonus-badge">Bônus #2 · ボーナス</span>
+        <span class="card-jp">漢字<em class="pron">kanji · placas</em></span>
+        <h3 class="bonus-title">Kanji de Sobrevivência</h3>
+        <p class="bonus-destaque">🚉 Reconheça as Placas que Importam</p>
+        <p class="bonus-desc">Saída, banheiro, entrada, proibido, estações: leia o ambiente sem estudar o alfabeto inteiro. Ler as placas muda a viagem.</p>
+        <div class="bonus-value-row"><span class="bonus-value-original">De R$ 19</span><span class="bonus-value-free">GRÁTIS · 無料</span></div>
+      </div>
+      <div class="bonus-card">
+        <div class="bonus-image-wrapper"><img src="imagens/bonus3-frases.webp" alt="Imagem do Bônus 3: cartões de frases japonesas legíveis na mão" width="1000" height="750" loading="lazy"></div>
+        <span class="bonus-badge">Bônus #3 · ボーナス</span>
+        <span class="card-jp">フレーズ<em class="pron">furēzu · frases</em></span>
+        <h3 class="bonus-title">+200 Frases Extras</h3>
+        <p class="bonus-destaque">🗣️ Além das 300 Frases da Rota</p>
+        <p class="bonus-desc">Situações fora do roteiro básico: correio, salão, academia, conversa mais longa. Para quem quer ir além do essencial, com pronúncia guiada.</p>
+        <div class="bonus-value-row"><span class="bonus-value-original">De R$ 27</span><span class="bonus-value-free">GRÁTIS · 無料</span></div>
+      </div>
+      <div class="bonus-card">
+        <div class="bonus-image-wrapper"><img src="imagens/bonus4-roteiro14.webp" alt="Imagem do Bônus 4: planner do Roteiro de 14 Dias com as estações" width="1000" height="750" loading="lazy"></div>
+        <span class="bonus-badge">Bônus #4 · ボーナス</span>
+        <span class="card-jp">14日間<em class="pron">jūyokkakan · 14 dias</em></span>
+        <h3 class="bonus-title">Roteiro de 14 Dias</h3>
+        <p class="bonus-destaque">📅 Plano Diário de Preparação</p>
+        <p class="bonus-desc">Saiba exatamente o que treinar a cada dia até a viagem: 15 minutos por dia, estação por estação, para chegar lá já falando as frases sem ler.</p>
+        <div class="bonus-value-row"><span class="bonus-value-original">De R$ 19</span><span class="bonus-value-free">GRÁTIS · 無料</span></div>
+      </div>
+      <div class="bonus-card">
+        <div class="bonus-image-wrapper"><img src="imagens/bonus5-anime.webp" alt="Imagem do Bônus 5: cartões de frases de anime em Akihabara" width="1000" height="750" loading="lazy"></div>
+        <span class="bonus-badge">Bônus #5 · ボーナス</span>
+        <span class="card-jp">アニメ<em class="pron">anime · cultura pop</em></span>
+        <h3 class="bonus-title">Frases de Anime e Cultura Pop</h3>
+        <p class="bonus-destaque">💬 O que os Personagens Dizem de Verdade</p>
+        <p class="bonus-desc">E o que é só exagero de anime: entenda as referências, reconheça as falas famosas e se divirta com isso na viagem.</p>
+        <div class="bonus-value-row"><span class="bonus-value-original">De R$ 17</span><span class="bonus-value-free">GRÁTIS · 無料</span></div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:40px;">
+      <a href="#planos" class="btn-cta">Quero Garantir Agora</a>
+      <p class="btn-sub" style="color:#AFC0DC">今すぐほしい · ima sugu hoshii — quero agora</p>
     </div>
   </div>
 </section>

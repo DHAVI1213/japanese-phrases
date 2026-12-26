@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rota Japão — 300 frases por estação para fazer bonito no Japão</title>
+<meta name="description" content="300 frases organizadas estação por estação da sua viagem ao Japão, com pronúncia guiada para brasileiro e a etiqueta de cada situação. Sem kanji. Sem depender do tradutor do celular.">
+<style>
+:root{
+  --vermelho:#BC002D; --vermelho-escuro:#8F0022; --marinho:#0B1F3A; --marinho-2:#12294D;
+  --branco:#FFFFFF; --gelo:#F6F7FA; --cinza:#5A6577; --linha:#E4E8F0; --verde:#0E7A4D; --dourado:#C99A2C;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--marinho);background:var(--branco);line-height:1.55;font-size:17px}
+.wrap{max-width:680px;margin:0 auto;padding:0 20px}
+section{padding:44px 0}
+h1{font-size:34px;line-height:1.15;letter-spacing:-.5px;font-weight:800}
+h2{font-size:27px;line-height:1.2;letter-spacing:-.4px;font-weight:800;margin-bottom:14px}
+h3{font-size:19px;font-weight:800}
+p{margin-bottom:14px}
+.destaque{color:var(--vermelho)}
+/* Letreiro */
+.letreiro{background:var(--vermelho);color:#fff;text-align:center;font-weight:700;font-size:14px;padding:10px 16px;letter-spacing:.2px}
+/* Hero */
+.hero{background:linear-gradient(180deg,#FFF5F7 0%,#FFFFFF 90%);padding:34px 0 40px;text-align:center;position:relative;overflow:hidden}
+.hero .sol{position:absolute;top:-90px;right:-70px;width:240px;height:240px;border-radius:50%;background:var(--vermelho);opacity:.10}
+.marca{display:inline-flex;align-items:center;gap:8px;font-weight:900;letter-spacing:2px;font-size:13px;color:var(--marinho);text-transform:uppercase;margin-bottom:18px}
+.marca .ponto{width:14px;height:14px;border-radius:50%;background:var(--vermelho);display:inline-block}
+.hero p.sub{font-size:18px;color:#33415C;margin:16px auto 8px;max-width:560px}
+.hero p.sub strong{color:var(--marinho)}
+/* Kit em CSS */
+.kit{display:flex;justify-content:center;align-items:flex-end;gap:14px;margin:28px auto 6px;max-width:520px}
+.celular{width:168px;flex:none;background:var(--marinho);border-radius:26px;padding:10px;box-shadow:0 18px 40px rgba(11,31,58,.28);transform:rotate(-3deg)}
+.celular .tela{background:#fff;border-radius:18px;padding:14px 12px;text-align:left;min-height:270px}
+.celular .tela .topo{font-size:10px;font-weight:900;letter-spacing:1.5px;color:var(--vermelho);text-transform:uppercase;margin-bottom:8px}
+.celular .estacao-mini{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid var(--linha);font-size:12.5px;font-weight:700}
+.celular .estacao-mini:last-child{border-bottom:none}
+.celular .bolinha{width:20px;height:20px;flex:none;border-radius:50%;border:3px solid var(--vermelho);background:#fff;color:var(--marinho);font-size:10px;font-weight:900;display:flex;align-items:center;justify-content:center}
+.cartoes{flex:1;display:flex;flex-direction:column;gap:10px;transform:rotate(2deg)}
+.cartao{background:#fff;border:1px solid var(--linha);border-left:6px solid var(--vermelho);border-radius:12px;padding:12px 14px;text-align:left;box-shadow:0 8px 22px rgba(11,31,58,.10)}
+.cartao .rotulo{font-size:10px;font-weight:900;letter-spacing:1.5px;text-transform:uppercase;color:var(--cinza)}
+.cartao .jp{font-size:19px;font-weight:800;margin:2px 0}
+.cartao .romaji{font-size:13.5px;color:var(--vermelho);font-weight:700}
+.cartao .trad{font-size:13px;color:var(--cinza)}
+/* Botões */
+.btn{display:block;width:100%;max-width:480px;margin:22px auto 0;background:var(--vermelho);color:#fff;text-decoration:none;text-align:center;font-size:19px;font-weight:800;padding:17px 20px;border-radius:14px;box-shadow:0 10px 26px rgba(188,0,45,.35);border:none;cursor:pointer}
+.btn:active{transform:scale(.99)}
+.btn small{display:block;font-size:13px;font-weight:600;opacity:.92;margin-top:2px}
+.seguro{text-align:center;font-size:13.5px;color:var(--cinza);margin-top:12px;font-weight:600}
+.checks{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;margin-top:20px;font-size:14.5px;font-weight:700;color:var(--marinho-2)}
+.checks span::before{content:"✓ ";color:var(--verde);font-weight:900}
+/* Dor */
+.dor{background:var(--marinho);color:#fff}
+.dor h2{color:#fff}
+.dor p{color:#D7DEEB;font-size:17.5px}
+.dor strong{color:#fff}
+.dor .virada{background:rgba(255,255,255,.07);border-left:5px solid var(--vermelho);border-radius:0 12px 12px 0;padding:16px 18px;margin-top:20px}
+.dor .virada p{margin:0;color:#fff}
+/* Mecanismo / metrô */
+.mecanismo{background:var(--gelo)}
+.selo{display:inline-block;background:var(--marinho);color:#fff;font-size:12px;font-weight:900;letter-spacing:1.5px;text-transform:uppercase;padding:6px 12px;border-radius:999px;margin-bottom:14px}
+.metro{position:relative;margin-top:30px;padding-left:34px}
+.metro::before{content:"";position:absolute;left:13px;top:8px;bottom:8px;width:6px;border-radius:3px;background:linear-gradient(180deg,var(--vermelho),var(--marinho))}
+.estacao{position:relative;background:#fff;border:1px solid var(--linha);border-radius:14px;padding:16px 18px;margin-bottom:14px;box-shadow:0 4px 14px rgba(11,31,58,.05)}
+.estacao .numero{position:absolute;left:-34px;top:16px;width:32px;height:32px;border-radius:50%;background:#fff;border:4px solid var(--vermelho);color:var(--marinho);font-weight:900;font-size:13px;display:flex;align-items:center;justify-content:center;z-index:1}
+.estacao h3{font-size:17.5px;margin-bottom:8px}
+.estacao h3 .tag{font-size:11px;font-weight:900;letter-spacing:1px;text-transform:uppercase;color:var(--vermelho);display:block;margin-bottom:2px}
+.frase{padding:8px 0;border-top:1px dashed var(--linha)}
+.frase:first-of-type{border-top:none}
+.frase .romaji{font-weight:800;font-size:16px}
+.frase .jp{color:var(--cinza);font-size:14px;margin-left:6px}
+.frase .pron{color:var(--vermelho);font-weight:700;font-size:14px}
+.frase .trad{color:var(--cinza);font-size:14.5px}
+.etiqueta{background:#FFF5F7;border-radius:10px;padding:10px 12px;font-size:14px;margin-top:10px;color:#5C2433}
+.etiqueta strong{color:var(--vermelho-escuro)}
+/* Amostra */
+.contador{font-weight:800;color:var(--marinho);background:var(--gelo);border:1px solid var(--linha);border-radius:999px;display:inline-block;padding:7px 16px;margin:6px 0 18px;font-size:14.5px}
+.contador b{color:var(--vermelho)}
+.amostra-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.amostra-card{background:#fff;border:2px solid var(--linha);border-radius:14px;padding:16px 14px;text-align:left;cursor:pointer;font-family:inherit;width:100%;transition:border-color .15s}
+.amostra-card .jp{font-size:21px;font-weight:800;color:var(--marinho)}
+.amostra-card .romaji{font-size:14px;font-weight:700;color:var(--cinza);margin-top:2px}
+.amostra-card .toque{font-size:12px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:var(--vermelho);margin-top:10px}
+.amostra-card .revelado{display:none;margin-top:10px;border-top:1px dashed var(--linha);padding-top:10px}
+.amostra-card.aberta{border-color:var(--vermelho);background:#FFF9FA}
+.amostra-card.aberta .revelado{display:block}
+.amostra-card.aberta .toque{display:none}
+.amostra-card .pron{font-weight:800;color:var(--vermelho);font-size:15px}
+.amostra-card .significado{font-size:14.5px;color:var(--marinho-2);margin-top:3px}
+.amostra-card .quando{font-size:13px;color:var(--cinza);margin-top:3px}
+/* Dentro / bônus */
+.lista{list-style:none;margin-top:8px}
+.lista li{padding:12px 0 12px 36px;position:relative;border-bottom:1px solid var(--linha)}
+.lista li:last-child{border-bottom:none}
+.lista li::before{content:"✓";position:absolute;left:0;top:10px;width:24px;height:24px;border-radius:50%;background:var(--vermelho);color:#fff;font-weight:900;font-size:13px;display:flex;align-items:center;justify-content:center}
+.lista strong{display:block;font-size:16.5px}
+.lista span{color:var(--cinza);font-size:15px}
+.bonus{background:var(--marinho);color:#fff}
+.bonus h2{color:#fff}
+.bonus .intro{color:#D7DEEB}
+.bonus-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:18px;margin-bottom:12px}
+.bonus-card .num{font-size:11px;font-weight:900;letter-spacing:1.5px;text-transform:uppercase;color:#FF8FA8}
+.bonus-card h3{color:#fff;margin:4px 0 6px}
+.bonus-card p{color:#D7DEEB;font-size:15.5px;margin:0}
+/* Planos */
+.alternancia{display:flex;background:var(--gelo);border:1px solid var(--linha);border-radius:999px;padding:5px;max-width:420px;margin:18px auto 26px}
+.alternancia button{flex:1;border:none;background:transparent;font-family:inherit;font-size:15px;font-weight:800;color:var(--cinza);padding:11px 8px;border-radius:999px;cursor:pointer}
+.alternancia button.ativo{background:var(--marinho);color:#fff}
+.plano{border:2px solid var(--linha);border-radius:18px;padding:26px 22px;margin-bottom:18px;background:#fff;position:relative}
+.plano.premium{border-color:var(--vermelho);box-shadow:0 16px 40px rgba(188,0,45,.16)}
+.plano .faixa{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--vermelho);color:#fff;font-weight:900;font-size:12.5px;letter-spacing:1px;text-transform:uppercase;padding:7px 16px;border-radius:999px;white-space:nowrap}
+.plano h3{font-size:21px;text-align:center}
+.plano .formato{text-align:center;color:var(--cinza);font-size:14px;font-weight:700;margin-top:4px}
+.preco{text-align:center;margin:16px 0 4px}
+.preco .de{color:var(--cinza);text-decoration:line-through;font-size:16px;font-weight:700}
+.preco .por{font-size:44px;font-weight:900;letter-spacing:-1px;color:var(--marinho)}
+.preco .por small{font-size:19px;font-weight:800}
+.preco .unico{text-align:center;color:var(--cinza);font-size:13.5px;font-weight:600}
+.plano ul{list-style:none;margin:18px 0 6px}
+.plano li{padding:8px 0 8px 30px;position:relative;font-size:15.5px;border-bottom:1px solid var(--gelo)}
+.plano li:last-child{border-bottom:none}
+.plano li::before{content:"✓";position:absolute;left:0;color:var(--verde);font-weight:900}
+.plano li.fora{color:#9AA5B8}
+.plano li.fora::before{content:"—";color:#C3CAD8}
+.plano .btn{margin-top:18px}
+.plano.basico .btn{background:var(--marinho);box-shadow:0 10px 26px rgba(11,31,58,.30)}
+/* Garantia / FAQ / final */
+.garantia{background:var(--gelo);text-align:center}
+.selo-garantia{width:104px;height:104px;margin:0 auto 18px;border-radius:50%;background:var(--marinho);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;border:4px dashed var(--dourado)}
+.selo-garantia b{font-size:30px;line-height:1}
+.selo-garantia span{font-size:11px;font-weight:900;letter-spacing:1px;text-transform:uppercase}
+details{border:1px solid var(--linha);border-radius:12px;margin-bottom:10px;background:#fff}
+summary{font-weight:800;padding:16px 18px;cursor:pointer;list-style:none;font-size:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";float:right;color:var(--vermelho);font-weight:900;font-size:20px;line-height:1}
+details[open] summary::after{content:"–"}
+details p{padding:0 18px 16px;color:#33415C;font-size:15.5px;margin:0}
+.final{background:linear-gradient(180deg,#FFF5F7,#FFFFFF);text-align:center}
+.rodape{background:var(--marinho);color:#93A3BE;text-align:center;font-size:13px;padding:26px 20px 110px}
+.rodape strong{color:#fff;letter-spacing:2px}
+/* CTA fixo mobile */
+.cta-fixo{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.96);border-top:1px solid var(--linha);padding:10px 16px calc(10px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:14px;z-index:50}
+.cta-fixo .valor{font-weight:900;font-size:17px;line-height:1.15;white-space:nowrap}
+.cta-fixo .valor small{display:block;font-size:11.5px;color:var(--cinza);font-weight:700}
+.cta-fixo a{flex:1;background:var(--vermelho);color:#fff;text-decoration:none;text-align:center;font-weight:800;font-size:16.5px;padding:14px 10px;border-radius:12px}
+@media(min-width:720px){
+  h1{font-size:42px} h2{font-size:31px} section{padding:56px 0}
+  .amostra-grid{grid-template-columns:1fr 1fr}
+  .cta-fixo{display:none} .rodape{padding-bottom:26px}
+}
+@media(max-width:400px){
+  h1{font-size:30px} .celular{width:148px} .cartao .jp{font-size:16px}
+  .amostra-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<div class="letreiro">★ Oferta de fim de ano: condição especial vai se encerrar no dia 26/12/2026</div>
+
+<!-- TOPO -->
+<header class="hero">
+  <div class="sol"></div>
+  <div class="wrap">
+    <div class="marca"><span class="ponto"></span> Rota Japão</div>
+    <h1>Você não precisa falar japonês fluente para <span class="destaque">fazer bonito no Japão.</span></h1>
+    <p class="sub"><strong>300 frases</strong> organizadas estação por estação da sua viagem — aeroporto, trem, restaurante, templo — com <strong>pronúncia guiada para brasileiro</strong> e a etiqueta de cada situação. <strong>Sem kanji. Sem depender do tradutor do celular.</strong></p>
+
+    <div class="kit" aria-hidden="true">
+      <div class="celular">
+        <div class="tela">
+          <div class="topo">Rota Japão · 12 estações</div>
+          <div class="estacao-mini"><span class="bolinha">1</span> Aeroporto</div>
+          <div class="estacao-mini"><span class="bolinha">2</span> Trem e metrô</div>
+          <div class="estacao-mini"><span class="bolinha">3</span> Hotel</div>
+          <div class="estacao-mini"><span class="bolinha">4</span> Restaurante</div>
+          <div class="estacao-mini"><span class="bolinha">5</span> Compras</div>
+          <div class="estacao-mini"><span class="bolinha">6</span> Templos</div>
+          <div class="estacao-mini"><span class="bolinha">…</span> e mais 6 estações</div>
+        </div>
+      </div>
+      <div class="cartoes">
+        <div class="cartao">
+          <div class="rotulo">Estação 4 · Restaurante</div>
+          <div class="jp">おすすめは何ですか。</div>
+          <div class="romaji">Osusume wa nan desu ka?</div>
+          <div class="trad">“O que você recomenda?” — pronúncia guiada dentro</div>
+        </div>
+        <div class="cartao">
+          <div class="rotulo">Estação 10 · Fazer bonito</div>
+          <div class="jp">とても美味しいです。</div>
+          <div class="romaji">Totemo oishii desu.</div>
+          <div class="trad">“Está muito gostoso.” — a frase que arranca sorriso</div>
+        </div>
+      </div>
+    </div>
+
+    <a class="btn" href="#planos">Quero a Rota Japão<small>300 frases · 12 estações · acesso imediato</small></a>
+    <p class="seguro">Compra 100% segura · 7 dias de garantia</p>
+    <div class="checks">
+      <span>Sem kanji</span><span>Pronúncia para brasileiro</span><span>Funciona no celular</span><span>Acesso vitalício</span>
+    </div>
+  </div>
+</header>
+
+<!-- DOR -->
+<section class="dor">
+  <div class="wrap">
+    <h2>O problema não é o japonês. É travar na hora H.</h2>
+    <p>Você pousa no Japão, cansado de um voo longo, e a primeira pessoa que te atende não fala inglês. É nesse momento que a maioria dos brasileiros <strong>trava, aponta o celular com o tradutor e já começa a viagem passando vergonha</strong>.</p>
+    <p>No restaurante, você aponta para a foto do cardápio torcendo para acertar. No trem, fica com medo de descer na estação errada. E aquela vontade de agradecer, elogiar e conversar um pouco com quem te atendeu tão bem… fica guardada, porque você não sabe como falar.</p>
+    <p>Curso de japonês completo leva anos e começa pelo alfabeto. <strong>Mas a sua viagem não precisa de fluência.</strong> Precisa das frases certas, na situação certa, faladas do jeito certo.</p>
+    <div class="virada">
+      <p>No Japão, esforço e etiqueta valem mais que fluência. Poucas frases bem faladas mudam o jeito que você é recebido — e é exatamente isso que a Rota Japão organiza para você.</p>
+    </div>
+  </div>
+</section>
+
+<!-- MECANISMO -->
+<section class="mecanismo">
+  <div class="wrap">
+    <span class="selo">O mecanismo</span>
+    <h2>Frases por Estação: o japonês organizado pelo roteiro da sua viagem</h2>
+    <p>Nada de gramática solta nem lista aleatória da internet. São <strong>12 estações</strong>, na ordem em que a viagem acontece, com <strong>25 frases em cada uma</strong> — frase, pronúncia escrita do jeito que um brasileiro lê, tradução e a etiqueta da situação: o que fazer e o que nunca dizer.</p>
+    <p>Veja como é por dentro, com exemplos reais de cada estação:</p>
+
+    <div class="metro">
+      <article class="estacao"><span class="numero">1</span>
+        <h3><span class="tag">Estação 1</span>Chegada e aeroporto</h3>
+        <div class="frase"><span class="romaji">Sumimasen, ryougae wa doko desu ka?</span><span class="jp">すみません、両替はどこですか。</span><br><span class="pron">su-mi-ma-SEN, riô-GA-e ua DÔ-ko des-KA?</span> <span class="trad">— Com licença, onde fica o câmbio?</span></div>
+        <div class="frase"><span class="romaji">Yoyaku shite imasu.</span><span class="jp">予約しています。</span><br><span class="pron">io-ia-KU shi-te i-MAS</span> <span class="trad">— Eu tenho uma reserva.</span></div>
+        <div class="etiqueta"><strong>Etiqueta:</strong> comece sempre com “sumimasen” antes de pedir qualquer coisa. É a palavra que abre portas no Japão.</div>
+      </article>
+
+      <article class="estacao"><span class="numero">2</span>
+        <h3><span class="tag">Estação 2</span>Trem e metrô</h3>
+        <div class="frase"><span class="romaji">Kono densha wa Shinjuku ni ikimasu ka?</span><span class="jp">この電車は新宿に行きますか。</span><br><span class="pron">KÔ-no DEN-sha ua shin-JU-ku ni i-ki-MAS ka?</span> <span class="trad">— Este trem vai para Shinjuku?</span></div>
+        <div class="frase"><span class="romaji">Kippu o kudasai.</span><span class="jp">切符をください。</span><br><span class="pron">ki-PU ô ku-da-SAI</span> <span class="trad">— Uma passagem, por favor.</span></div>
+        <div class="etiqueta"><strong>Etiqueta:</strong> no trem, celular no silencioso e nada de ligação. Conversa, só baixinho.</div>
+      </article>
+
+      <article class="estacao"><span class="numero">3</span>
+        <h3><span class="tag">Estação 3</span>Hotel e hospedagem</h3>
+        <div class="frase"><span class="romaji">Chekku-in o onegai shimasu.</span><span class="jp">チェックインをお願いします。</span><br><span class="pron">tche-KU-in ô o-ne-GAI shi-MAS</span> <span class="trad">— Quero fazer o check-in, por favor.</span></div>
+        <div class="frase"><span class="romaji">Asa-gohan wa nanji desu ka?</span><span class="jp">朝ごはんは何時ですか。</span><br><span class="pron">A-sa GÔ-han ua NAN-ji des-KA?</span> <span class="trad">— O café da manhã é a que horas?</span></div>
+        <div class="etiqueta"><strong>Etiqueta:</strong> entregue e receba documentos e cartões com as duas mãos. É sinal de respeito.</div>
+      </article>
+
+      <article class="estacao"><span class="numero">4</span>
+        <h3><span class="tag">Estação 4</span>Restaurante e izakaya</h3>
+        <div class="frase"><span class="romaji">Osusume wa nan desu ka?</span><span class="jp">おすすめは何ですか。</span><br><span class="pron">o-su-su-ME ua NAN des-KA?</span> <span class="trad">— O que você recomenda?</span></div>
+        <div class="frase"><span class="romaji">Okaikei o onegai shimasu.</span><span class="jp">お会計をお願いします。</span><br><span class="pron">o-kai-KEI ô o-ne-GAI shi-MAS</span> <span class="trad">— A conta, por favor.</span></div>
+        <div class="etiqueta"><strong>Etiqueta:</strong> antes de comer, diga “itadakimasu”. Depois, “gochisousama deshita”. O restaurante inteiro percebe.</div>
+      </article>
+
+      <article class="estacao"><span class="numero">5</span>
+        <h3><span class="tag">Estação 5</span>Lojas e compras</h3>
+        <div class="frase"><span class="romaji">Ikura desu ka?</span><span class="jp">いくらですか。</span><br><span class="pron">I-ku-ra des-KA?</span> <span class="trad">— Quanto custa?</span></div>
+        <div class="frase"><span class="romaji">Fukuro wa kekkou desu.</span><span class="jp">袋は結構です。</span><br><span class="pron">fu-KU-rô ua ke-KÔ des</span> <span class="trad">— Não preciso de sacola, obrigado.</span></div>
+        <div class="etiqueta"><strong>Etiqueta:</strong> no Japão não se dá gorjeta — nem no táxi, nem no restaurante. O agradecimento é a frase certa.</div>
+      </article>
+
+      <article class="estacao"><span class="numero">6</span>
+        <h3><span class="tag">Estação 6</span>Templos e santuários</h3>
+        <div class="frase"><span class="romaji">Shashin o totte mo ii desu ka?</span><span class="jp">写真を撮ってもいいですか。</span><br><span class="pron">sha-SHIN ô TO-te mô I-i des-KA?</span> <span class="trad">— Posso tirar foto?</span></div>
+        <div class="frase"><span class="romaji">Omamori wa doko de kaemasu ka?</span><span class="jp">お守りはどこで買えますか。</span><br><span class="pron">o-ma-MÔ-ri ua DÔ-ko de ka-e-MAS ka?</span> <span class="trad">— Onde posso comprar um amuleto?</span></div>
+        <div class="etiqueta"><strong>Etiqueta:</strong> no portão do santuário, passe pelas laterais — o centro do caminho é reservado aos deuses.</div>
+      </article>
+
+      <article class="estacao"><span class="numero">7</span>
+        <h3><span class="tag">Estação 7</span>Pedir ajuda e direções</h3>
+        <div class="frase"><span class="romaji">Sumimasen, eki wa doko desu ka?</span><span class="jp">すみません、駅はどこですか。</span><br><span class="pron">su-mi-ma-SEN, E-ki ua DÔ-ko des-KA?</span> <span class="trad">— Com licença, onde fica a estação?</span></div>
+        <div class="frase"><span class="romaji">Migi desu ka, hidari desu ka?</span><span class="jp">右ですか、左ですか。</span><br><span class="pron">MI-gui des-KA, hi-DA-ri des-KA?</span> <span class="trad">— É para a direita ou para a esquerda?</span></div>
+        <div class="etiqueta"><strong>Etiqueta:</strong> uma leve reverência ao agradecer a ajuda vale mais que mil palavras.</div>
+      </article>
+
+      <article class="estacao"><span class="numero">8</span>
+        <h3><span class="tag">Estação 8</span>Saúde e emergência</h3>
+        <div class="frase"><span class="romaji">Kibun ga warui desu.</span><span class="jp">気分が悪いです。</span><br><span class="pron">ki-BUN ga ua-RU-i des</span> <span class="trad">— Não estou me sentindo bem.</span></div>
+        <div class="frase"><span class="romaji">Byouin wa doko desu ka?</span><span class="jp">病院はどこですか。</span><br><span class="pron">biô-U-in ua DÔ-ko des-KA?</span> <span class="trad">— Onde fica o hospital?</span></div>
+        <div class="etiqueta"><strong>Etiqueta:</strong> farmácia no Japão se chama “yakkyoku” e resolve o básico. A frase certa encurta o caminho.</div>
+      </article>
+
+      <article class="estacao"><span class="numero">9</span>
+        <h3><span class="tag">Estação 9</span>Fazer amigos e conversar</h3>
+        <div class="frase"><span class="romaji">Burajiru kara kimashita.</span><span class="jp">ブラジルから来ました。</span><br><span class="pron">bu-ra-JI-ru KA-ra ki-MA-shi-ta</span> <span class="trad">— Eu vim do Brasil.</span></div>
+        <div class="frase"><span class="romaji">Nihon ga daisuki desu.</span><span class="jp">日本が大好きです。</span><br><span class="pron">ni-HON ga dai-SU-ki des</span> <span class="trad">— Eu amo o Japão.</span></div>
+        <div class="etiqueta"><strong>Etiqueta:</strong> dizer de onde você veio e que ama o Japão abre conversa em qualquer balcão de izakaya.</div>
+      </article>
+
+      <article class="estacao"><span class="numero">10</span>
+        <h3><span class="tag">Estação 10</span>Elogios e agradecimentos</h3>
+        <div class="frase"><span class="romaji">Totemo oishii desu.</span><span class="jp">とても美味しいです。</span><br><span class="pron">to-TE-mô oi-SHI-i des</span> <span class="trad">— Está muito gostoso.</span></div>
+        <div class="frase"><span class="romaji">Arigatou gozaimasu.</span><span class="jp">ありがとうございます。</span><br><span class="pron">a-ri-GA-tô go-zai-MAS</span> <span class="trad">— Muito obrigado(a).</span></div>
+        <div class="etiqueta"><strong>Etiqueta:</strong> esta é a estação do “fazer bonito”: elogiar e agradecer do jeito certo é o que fica na memória de quem te atendeu.</div>
+      </article>
+
+      <article class="estacao"><span class="numero">11</span>
+        <h3><span class="tag">Estação 11</span>Números, dinheiro e horários</h3>
+        <div class="frase"><span class="romaji">Zenbu de ikura desu ka?</span><span class="jp">全部でいくらですか。</span><br><span class="pron">ZEN-bu de I-ku-ra des-KA?</span> <span class="trad">— Quanto é tudo junto?</span></div>
+        <div class="frase"><span class="romaji">Kaado wa tsukaemasu ka?</span><span class="jp">カードは使えますか。</span><br><span class="pron">KAA-dô ua tsu-ka-e-MAS ka?</span> <span class="trad">— Aceita cartão?</span></div>
+        <div class="etiqueta"><strong>Etiqueta:</strong> coloque o dinheiro na bandejinha do caixa, não direto na mão da pessoa.</div>
+      </article>
+
+      <article class="estacao"><span class="numero">12</span>
+        <h3><span class="tag">Estação 12</span>Despedida e frases que encantam</h3>
+        <div class="frase"><span class="romaji">Osewa ni narimashita.</span><span class="jp">お世話になりました。</span><br><span class="pron">o-SE-ua ni na-ri-MA-shi-ta</span> <span class="trad">— Obrigado por tudo que fizeram por mim.</span></div>
+        <div class="frase"><span class="romaji">Mata kimasu.</span><span class="jp">また来ます。</span><br><span class="pron">MA-ta ki-MAS</span> <span class="trad">— Eu volto.</span></div>
+        <div class="etiqueta"><strong>Etiqueta:</strong> “osewa ni narimashita” é a despedida que japonês usa com quem cuidou dele. Usar essa frase emociona.</div>
+      </article>
+    </div>
+
+    <a class="btn" href="#planos">Quero as 12 estações<small>300 frases no total · 25 por estação</small></a>
+    <p class="seguro">Compra 100% segura · 7 dias de garantia</p>
+  </div>
+</section>
+
+<!-- AMOSTRA -->
+<section>
+  <div class="wrap">
+    <span class="selo">Amostra grátis</span>
+    <h2>Prove agora: 10 frases que você vai usar todo dia no Japão</h2>
+    <p>Toque em cada frase para revelar a pronúncia guiada e o significado. É exatamente assim que as 300 frases estão organizadas dentro da Rota Japão.</p>
+    <div class="contador">Frases reveladas: <b id="contador">0</b> de 10</div>
+
+    <div class="amostra-grid" id="amostra">
+      <button type="button" class="amostra-card"><div class="jp">こんにちは</div><div class="romaji">Konnichiwa</div><div class="toque">Toque para revelar</div><div class="revelado"><div class="pron">kon-ni-tchi-UÁ</div><div class="significado"><strong>Olá / boa tarde.</strong></div><div class="quando">O cumprimento padrão durante o dia, em qualquer lugar.</div></div></button>
+      <button type="button" class="amostra-card"><div class="jp">ありがとうございます</div><div class="romaji">Arigatou gozaimasu</div><div class="toque">Toque para revelar</div><div class="revelado"><div class="pron">a-ri-GA-tô go-zai-MAS</div><div class="significado"><strong>Muito obrigado(a).</strong></div><div class="quando">A forma educada completa. Use sempre que alguém te ajudar.</div></div></button>
+      <button type="button" class="amostra-card"><div class="jp">すみません</div><div class="romaji">Sumimasen</div><div class="toque">Toque para revelar</div><div class="revelado"><div class="pron">su-mi-ma-SEN</div><div class="significado"><strong>Com licença / desculpe.</strong></div><div class="quando">A palavra que abre qualquer pedido. Chame o garçom com ela.</div></div></button>
+      <button type="button" class="amostra-card"><div class="jp">お願いします</div><div class="romaji">Onegai shimasu</div><div class="toque">Toque para revelar</div><div class="revelado"><div class="pron">o-ne-GAI shi-MAS</div><div class="significado"><strong>Por favor (ao pedir algo).</strong></div><div class="quando">Fecha qualquer pedido com educação: “isso, onegai shimasu”.</div></div></button>
+      <button type="button" class="amostra-card"><div class="jp">いくらですか</div><div class="romaji">Ikura desu ka?</div><div class="toque">Toque para revelar</div><div class="revelado"><div class="pron">I-ku-ra des-KA?</div><div class="significado"><strong>Quanto custa?</strong></div><div class="quando">Em loja, mercado, feira — a pergunta mais útil da viagem.</div></div></button>
+      <button type="button" class="amostra-card"><div class="jp">どこですか</div><div class="romaji">Doko desu ka?</div><div class="toque">Toque para revelar</div><div class="revelado"><div class="pron">DÔ-ko des-KA?</div><div class="significado"><strong>Onde fica?</strong></div><div class="quando">Combine com o lugar: “eki wa doko desu ka?” = onde fica a estação?</div></div></button>
+      <button type="button" class="amostra-card"><div class="jp">とても美味しいです</div><div class="romaji">Totemo oishii desu</div><div class="toque">Toque para revelar</div><div class="revelado"><div class="pron">to-TE-mô oi-SHI-i des</div><div class="significado"><strong>Está muito gostoso.</strong></div><div class="quando">Diga ao chef ou ao garçom e veja o sorriso. Fazer bonito, na prática.</div></div></button>
+      <button type="button" class="amostra-card"><div class="jp">大丈夫です</div><div class="romaji">Daijoubu desu</div><div class="toque">Toque para revelar</div><div class="revelado"><div class="pron">dai-JÔ-bu des</div><div class="significado"><strong>Está tudo bem / não precisa.</strong></div><div class="quando">Para recusar com educação ou tranquilizar quem se preocupou com você.</div></div></button>
+      <button type="button" class="amostra-card"><div class="jp">ブラジルから来ました</div><div class="romaji">Burajiru kara kimashita</div><div class="toque">Toque para revelar</div><div class="revelado"><div class="pron">bu-ra-JI-ru KA-ra ki-MA-shi-ta</div><div class="significado"><strong>Eu vim do Brasil.</strong></div><div class="quando">A frase que abre conversa. Japonês adora saber de onde o visitante veio.</div></div></button>
+      <button type="button" class="amostra-card"><div class="jp">また来ます</div><div class="romaji">Mata kimasu</div><div class="toque">Toque para revelar</div><div class="revelado"><div class="pron">MA-ta ki-MAS</div><div class="significado"><strong>Eu volto.</strong></div><div class="quando">A despedida perfeita para o lugar que te tratou bem.</div></div></button>
+    </div>
+
+    <p style="margin-top:20px">Essas são 10. Dentro da Rota Japão são <strong>300</strong>, organizadas por situação, para você achar a frase certa em segundos — sem procurar em lista infinita.</p>
+  </div>
+</section>
+
+<!-- O QUE ENCONTRA DENTRO -->
+<section style="background:var(--gelo)">
+  <div class="wrap">
+    <h2>O que você encontra dentro da Rota Japão</h2>
+    <ul class="lista">
+      <li><strong>300 frases em 12 estações</strong><span>Do aeroporto à despedida, na ordem da viagem. 25 frases por situação real.</span></li>
+      <li><strong>Pronúncia guiada para brasileiro</strong><span>Cada frase escrita do jeito que você lê em português, com a sílaba forte marcada. Você fala sem travar no romaji.</span></li>
+      <li><strong>Zero kanji para falar</strong><span>Tudo em romaji + tradução. O alfabeto japonês não fica entre você e a viagem.</span></li>
+      <li><strong>Etiqueta em cada estação</strong><span>O que fazer e o que nunca dizer em cada situação: gorjeta, hashis, trem, templo, fila.</span></li>
+      <li><strong>PDF de bolso para o celular</strong><span>Abre rápido, funciona offline depois de baixar e cabe na tela do telefone.</span></li>
+      <li><strong>Versão para imprimir em casa</strong><span>Para quem gosta de papel: imprima as estações e leve na mochila.</span></li>
+      <li><strong>Acesso vitalício</strong><span>Pagou uma vez, é seu para sempre. Use nesta viagem e nas próximas.</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- BÔNUS -->
+<section class="bonus">
+  <div class="wrap">
+    <span class="selo" style="background:var(--vermelho)">Só no Premium</span>
+    <h2>5 bônus para viajar ainda mais seguro</h2>
+    <p class="intro">Quem escolhe o plano Premium recebe, além das 300 frases com áudios completos, estes cinco materiais:</p>
+
+    <div class="bonus-card"><div class="num">Bônus 1</div><h3>Guia de Etiqueta do Gaijin Bem-Vindo</h3><p>O que fazer e o que nunca fazer no Japão: gorjeta, hashis, onsen, fila, silêncio no trem, reverência. O manual do visitante que é bem recebido em todo lugar.</p></div>
+    <div class="bonus-card"><div class="num">Bônus 2</div><h3>Kanji de Sobrevivência</h3><p>Reconheça as placas que importam — saída, banheiro, entrada, proibido, estações — sem estudar o alfabeto inteiro. Ler o ambiente muda a viagem.</p></div>
+    <div class="bonus-card"><div class="num">Bônus 3</div><h3>+200 Frases Extras</h3><p>Situações fora do roteiro básico: correio, salão, academia, conversa mais longa. Para quem quer ir além do essencial.</p></div>
+    <div class="bonus-card"><div class="num">Bônus 4</div><h3>Roteiro de 14 Dias</h3><p>Plano curto de preparação até a viagem: 15 minutos por dia, estação por estação, para chegar lá já falando as frases sem ler.</p></div>
+    <div class="bonus-card"><div class="num">Bônus 5</div><h3>Frases de Anime e Cultura Pop</h3><p>O que os personagens dizem de verdade — e o que é só exagero de anime. Para entender as referências e se divertir com isso.</p></div>
+  </div>
+</section>
+
+<!-- PLANOS -->
+<section id="planos">
+  <div class="wrap">
+    <h2 style="text-align:center">Escolha o seu plano</h2>
+    <p style="text-align:center;color:var(--cinza)">Pagamento único. Acesso imediato após a confirmação.</p>
+
+    <div class="alternancia" role="tablist" aria-label="Formato de entrega">
+      <button type="button" id="btn-digital" class="ativo" onclick="alternarFormato('digital')">Digital</button>
+      <button type="button" id="btn-imprimir" onclick="alternarFormato('imprimir')">Para imprimir em casa</button>
+    </div>
+
+    <article class="plano premium">
+      <div class="faixa">★ Mais escolhido</div>
+      <h3>Premium</h3>
+      <p class="formato" data-formato>Digital · PDF de bolso + áudios</p>
+      <div class="preco"><span class="de">De R$ 114,90</span><br><span class="por"><small>R$</small> 29,90</span></div>
+      <p class="unico">pagamento único · acesso vitalício</p>
+      <ul>
+        <li><strong>300 frases nas 12 estações</strong> com pronúncia guiada e etiqueta</li>
+        <li><strong>Áudios completos frase a frase</strong> — ouça e repita do jeito certo</li>
+        <li>Bônus 1: Guia de Etiqueta do Gaijin Bem-Vindo</li>
+        <li>Bônus 2: Kanji de Sobrevivência (placas)</li>
+        <li>Bônus 3: +200 Frases Extras</li>
+        <li>Bônus 4: Roteiro de 14 Dias</li>
+        <li>Bônus 5: Frases de Anime e Cultura Pop</li>
+        <li data-formato-item>PDF de bolso para celular + versão para imprimir</li>
+      </ul>
+      <a class="btn" href="#checkout-pendente">Quero o Premium<small>300 frases + áudios + 5 bônus</small></a>
+      <p class="seguro">Compra 100% segura · 7 dias de garantia</p>
+    </article>
+
+    <article class="plano basico">
+      <h3>Básico</h3>
+      <p class="formato" data-formato>Digital · PDF de bolso</p>
+      <div class="preco"><span class="de">De R$ 47,90</span><br><span class="por"><small>R$</small> 14,90</span></div>
+      <p class="unico">pagamento único · acesso vitalício</p>
+      <ul>
+        <li><strong>300 frases nas 12 estações</strong> com pronúncia guiada e etiqueta</li>
+        <li data-formato-item>PDF de bolso para celular + versão para imprimir</li>
+        <li class="fora">Áudios completos frase a frase</li>
+        <li class="fora">Os 5 bônus do Premium</li>
+      </ul>
+      <a class="btn" href="#checkout-pendente">Quero o Básico<small>300 frases com pronúncia guiada</small></a>
+      <p class="seguro">Compra 100% segura · 7 dias de garantia</p>
+    </article>
+  </div>
+</section>
+
+<!-- GARANTIA -->
+<section class="garantia">
+  <div class="wrap">
+    <div class="selo-garantia"><b>7</b><span>dias de<br>garantia</span></div>
+    <h2>Você tem 7 dias para decidir sem risco</h2>
+    <p>Entre, abra as estações, teste as frases em voz alta. Se em até 7 dias você achar que a Rota Japão não é para você, basta pedir o reembolso e devolvemos o valor integral. Sem perguntas, sem burocracia.</p>
+    <p>O risco é nosso. A viagem, sua.</p>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section>
+  <div class="wrap">
+    <h2>Perguntas frequentes</h2>
+
+    <details><summary>Preciso saber kanji ou algum alfabeto japonês?</summary><p>Não. Todas as frases estão em romaji (o japonês escrito com as letras que você já conhece), com a pronúncia guiada do jeito que um brasileiro lê. O kanji aparece só como referência visual — e, no Premium, o bônus Kanji de Sobrevivência ensina a reconhecer as placas importantes da viagem.</p></details>
+
+    <details><summary>Serve para quem nunca estudou japonês?</summary><p>Serve — foi feito exatamente para isso. A Rota Japão não é um curso de fluência e não promete que você vai sair falando japonês. Ela entrega as frases certas para as situações reais da viagem, para você se virar e ser bem recebido desde o primeiro dia.</p></details>
+
+    <details><summary>Como recebo o material?</summary><p>Logo após a confirmação do pagamento, você recebe o acesso ao material digital: o PDF de bolso para o celular e a versão para imprimir em casa. No Premium, os áudios e os bônus vão junto. O acesso é vitalício.</p></details>
+
+    <details><summary>Funciona sem internet durante a viagem?</summary><p>Sim. Depois de baixar o PDF no celular, ele abre offline — no metrô, no templo, onde você estiver. Você também pode imprimir as estações e levar no papel.</p></details>
+
+    <details><summary>Qual a diferença entre Básico e Premium?</summary><p>Os dois têm as 300 frases das 12 estações com pronúncia guiada e etiqueta. O Premium adiciona os áudios completos frase a frase e os 5 bônus (Etiqueta, Kanji de Sobrevivência, +200 frases, Roteiro de 14 Dias e Frases de Anime). Se você quer treinar a pronúncia ouvindo, o Premium é o caminho.</p></details>
+
+    <details><summary>E se eu não gostar?</summary><p>Você tem 7 dias de garantia incondicional. Se não for para você, peça o reembolso dentro do prazo e devolvemos o valor integral.</p></details>
+  </div>
+</section>
+
+<!-- FINAL -->
+<section class="final">
+  <div class="wrap">
+    <h2>Sua viagem merece mais que apontar o celular.</h2>
+    <p>Imagine pedir a recomendação do chef em japonês, agradecer do jeito certo e ouvir um sorriso de volta. Não é fluência. São <strong>300 frases, estação por estação</strong>, prontas para usar.</p>
+    <a class="btn" href="#planos">Quero a Rota Japão<small>A partir de R$ 14,90 · pagamento único</small></a>
+    <p class="seguro">Compra 100% segura · 7 dias de garantia</p>
+  </div>
+</section>
+
+<footer class="rodape">
+  <strong>ROTA JAPÃO</strong><br>
+  300 frases por estação para fazer bonito no Japão.<br>
+  Material digital. Este produto não promete fluência em japonês.
+</footer>
+
+<div class="cta-fixo">
+  <div class="valor">R$ 14,90<small>a partir de · 7 dias de garantia</small></div>
+  <a href="#planos">Quero a Rota Japão</a>
+</div>
+
+<script>
+// Amostra: revelar frases e contar
+(function(){
+  var cards = document.querySelectorAll('.amostra-card');
+  var contador = document.getElementById('contador');
+  var reveladas = 0;
+  cards.forEach(function(card){
+    card.addEventListener('click', function(){
+      if(!card.classList.contains('aberta')){
+        card.classList.add('aberta');
+        reveladas++;
+        contador.textContent = reveladas;
+      }
+    });
+  });
+})();
+
+// Alternância Digital / Para imprimir em casa
+function alternarFormato(formato){
+  var digital = formato === 'digital';
+  document.getElementById('btn-digital').classList.toggle('ativo', digital);
+  document.getElementById('btn-imprimir').classList.toggle('ativo', !digital);
+  document.querySelectorAll('[data-formato]').forEach(function(el, i){
+    if(i === 0){ el.textContent = digital ? 'Digital · PDF de bolso + áudios' : 'Para imprimir em casa · PDF + áudios digitais'; }
+    else { el.textContent = digital ? 'Digital · PDF de bolso' : 'Para imprimir em casa · PDF completo'; }
+  });
+  document.querySelectorAll('[data-formato-item]').forEach(function(el){
+    el.textContent = digital
+      ? 'PDF de bolso para celular + versão para imprimir'
+      : 'PDF formatado para imprimir em casa (A4) + PDF de bolso';
+  });
+}
+</script>
+</body>
+</html>

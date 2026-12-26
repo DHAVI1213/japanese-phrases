@@ -5,6 +5,36 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Rota Japão — 300 frases por estação para fazer bonito no Japão</title>
 <meta name="description" content="300 frases de japonês organizadas estação por estação da sua viagem, com pronúncia guiada para brasileiro e a etiqueta de cada situação. Sem kanji, sem depender do tradutor.">
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '2501598493707620');
+fbq('track', 'PageView');
+fbq('track', 'ViewContent', {
+  content_name: 'Rota Japão — 300 frases por estação',
+  content_category: 'Japonês para viagem',
+  content_type: 'product_group',
+  content_ids: ['rota-japao-basico', 'rota-japao-premium', 'rota-japao-imprimir'],
+  contents: [
+    {id: 'rota-japao-basico', quantity: 1, item_price: 14.90},
+    {id: 'rota-japao-premium', quantity: 1, item_price: 29.90},
+    {id: 'rota-japao-imprimir', quantity: 1, item_price: 45.90}
+  ],
+  currency: 'BRL',
+  value: 29.90
+});
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=2501598493707620&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
 <style>
 :root{
   --vermelho:#BC002D; --vermelho-escuro:#8F0022;
@@ -979,6 +1009,29 @@ footer p{margin-top:10px}
   };
   document.querySelectorAll('[data-checkout]').forEach(function(el){
     aplicarCheckout(el,el.getAttribute('data-checkout'));
+  });
+
+  /* ---------- Meta Pixel: InitiateCheckout no clique do plano ---------- */
+  var PLANOS_PIXEL={
+    basico:{id:'rota-japao-basico',nome:'Rota Japão — Básico',valor:14.90},
+    premium:{id:'rota-japao-premium',nome:'Rota Japão — Premium',valor:29.90},
+    imprimir:{id:'rota-japao-imprimir',nome:'Rota Japão — Para Imprimir',valor:45.90}
+  };
+  document.addEventListener('click',function(e){
+    var el=e.target.closest?e.target.closest('[data-checkout]'):null;
+    if(!el)return;
+    var plano=PLANOS_PIXEL[el.getAttribute('data-checkout')];
+    if(!plano||typeof fbq!=='function')return;
+    fbq('track','InitiateCheckout',{
+      content_name:plano.nome,
+      content_category:'Japonês para viagem',
+      content_type:'product',
+      content_ids:[plano.id],
+      contents:[{id:plano.id,quantity:1,item_price:plano.valor}],
+      num_items:1,
+      currency:'BRL',
+      value:plano.valor
+    });
   });
 
   var botoes=[].slice.call(document.querySelectorAll('.toggle button'));

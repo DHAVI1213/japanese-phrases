@@ -288,7 +288,16 @@ footer p{margin-top:10px}
 </head>
 <body>
 
-<div class="letreiro">★ 年末セール nenmatsu sēru · Oferta de fim de ano: condição especial vai se encerrar no dia 26/12/2026</div>
+<div class="letreiro">★ 年末セール nenmatsu sēru · Oferta de fim de ano: condição especial vai se encerrar no dia <span id="letreiro-data">26/12/2026</span></div>
+<script>
+(function(){
+  var hoje = new Date();
+  var dd = String(hoje.getDate()).padStart(2,'0');
+  var mm = String(hoje.getMonth()+1).padStart(2,'0');
+  var aaaa = hoje.getFullYear();
+  document.getElementById('letreiro-data').textContent = dd + '/' + mm + '/' + aaaa;
+})();
+</script>
 
 <header class="hero">
   <span class="petal p1"></span><span class="petal p2"></span><span class="petal p3"></span><span class="petal p4"></span>

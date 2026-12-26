@@ -176,7 +176,25 @@ img{max-width:100%;display:block}
 .toggle{display:flex;background:#fff;border:1px solid var(--linha);border-radius:var(--r-full);padding:5px;box-shadow:var(--sombra);max-width:440px;margin:0 auto 30px}
 .toggle button{flex:1;border:none;background:transparent;font-family:var(--sans);font-weight:700;font-size:14.5px;color:var(--muted);padding:12px 8px;border-radius:var(--r-full);cursor:pointer}
 .toggle button.ativo{background:var(--indigo);color:#fff}
-.plano{background:#fff;border:1.5px solid var(--linha);border-radius:24px;box-shadow:var(--sombra);padding:28px 24px;margin-bottom:22px;position:relative}
+#planos .container{max-width:900px}
+.planos-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:stretch}
+.plano{background:#fff;border:1.5px solid var(--linha);border-radius:24px;box-shadow:var(--sombra);padding:28px 24px;position:relative;display:flex;flex-direction:column;min-width:0}
+.plano ul{flex:1}
+@media(max-width:759px){
+.planos-grid{gap:12px}
+.plano{padding:22px 13px 18px;border-radius:18px}
+.plano-selo{font-size:9.5px;letter-spacing:.06em;padding:6px 10px;top:-12px}
+.plano h3{font-size:20px}
+.plano-formato{font-size:12px;margin-bottom:12px}
+.plano-ancora{font-size:12.5px}
+.plano-preco{font-size:34px}
+.plano-preco small{font-size:15px}
+.plano-unico{font-size:11.5px;margin-bottom:14px}
+.plano li{font-size:13px;padding:8px 0 8px 24px;line-height:1.45}
+.plano li::before{left:2px}
+.plano .btn-cta{font-size:15px;padding:14px 8px}
+.plano .btn-sub{font-size:11.5px}
+}
 .plano.premium{border-color:var(--vermelho);background:linear-gradient(180deg,#FFF3F6,#fff 42%);box-shadow:0 18px 44px rgba(188,0,45,.16)}
 .plano-selo{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--vermelho);color:#fff;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:7px 16px;border-radius:var(--r-full);white-space:nowrap;box-shadow:0 8px 18px rgba(188,0,45,.35)}
 .plano h3{font-family:var(--serif);font-size:26px;color:var(--indigo);text-align:center}
@@ -688,12 +706,13 @@ footer p{margin-top:10px}
       <button type="button" data-formato="Para imprimir em casa">Para imprimir em casa</button>
     </div>
 
+    <div class="planos-grid">
     <article class="plano premium">
       <span class="plano-selo">★ Mais escolhido</span>
       <h3>Premium</h3>
       <p class="plano-formato"><span data-formato-texto>Digital</span> · PDF de bolso + áudios</p>
       <p class="plano-ancora">De <s>R$ 114,90</s> por</p>
-      <p class="plano-preco"><small>R$</small> 29,90</p>
+      <p class="plano-preco"><small>R$</small> <span data-preco-premium>29,90</span></p>
       <p class="plano-unico">pagamento único · acesso vitalício</p>
       <ul>
         <li><strong>300 frases nas 12 estações</strong> com pronúncia guiada e etiqueta</li>
@@ -724,6 +743,7 @@ footer p{margin-top:10px}
       <a class="btn-cta" href="#checkout-pendente">Quero o Básico</a>
       <p class="btn-sub">300 frases com pronúncia guiada<br><strong>Compra 100% segura · 7 dias de garantia</strong></p>
     </article>
+    </div>
   </div>
 </section>
 
@@ -931,6 +951,10 @@ footer p{margin-top:10px}
       document.querySelectorAll('[data-formato-texto]').forEach(function(el){
         el.textContent=b.getAttribute('data-formato');
       });
+      var precoPremium=document.querySelector('[data-preco-premium]');
+      if(precoPremium){
+        precoPremium.textContent=(b.getAttribute('data-formato')==='Para imprimir em casa')?'45,90':'29,90';
+      }
     });
   });
 

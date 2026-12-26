@@ -732,7 +732,7 @@ footer p{margin-top:10px}
         <li>Bônus 5: Frases de Anime e Cultura Pop</li>
         <li data-plano-item-formato>PDF de bolso para celular + versão para imprimir</li>
       </ul>
-      <a class="btn-cta" href="#checkout-pendente" data-plano-botao>Quero o Premium</a>
+      <a class="btn-cta" href="https://ggcheckout.app/checkout/v2/7FmWuH3aEjvF5qfBf7Ga3k" target="_top" rel="noopener" data-plano-botao data-checkout="premium">Quero o Premium</a>
       <p class="btn-sub">300 frases + áudios + 5 bônus<br><strong>Compra 100% segura · 7 dias de garantia</strong></p>
     </article>
 
@@ -748,7 +748,7 @@ footer p{margin-top:10px}
         <li class="nao">Áudios completos frase a frase</li>
         <li class="nao">Os 5 bônus do Premium</li>
       </ul>
-      <a class="btn-cta" href="#checkout-pendente">Quero o Básico</a>
+      <a class="btn-cta" href="https://ggcheckout.app/checkout/v2/SWatCb3FMvRrlI5pSJx3aB" target="_top" rel="noopener" data-checkout="basico">Quero o Básico</a>
       <p class="btn-sub">300 frases com pronúncia guiada<br><strong>Compra 100% segura · 7 dias de garantia</strong></p>
     </article>
     </div>
@@ -951,6 +951,36 @@ footer p{margin-top:10px}
   atualizarProgresso();
   atualizarBotaoPrincipal();
 
+
+  /* ---------- Checkouts GG + repasse de UTMs/parametros ---------- */
+  var CHECKOUTS={
+    basico:'https://ggcheckout.app/checkout/v2/SWatCb3FMvRrlI5pSJx3aB',
+    premium:'https://ggcheckout.app/checkout/v2/7FmWuH3aEjvF5qfBf7Ga3k',
+    imprimir:'https://ggcheckout.app/checkout/v2/15MsmQx0OTYR2hpFgqZ07j'
+  };
+  var checkoutComParams=function(base){
+    try{
+      var url=new URL(base);
+      new URLSearchParams(window.location.search).forEach(function(valor,chave){
+        if(!url.searchParams.has(chave)){url.searchParams.set(chave,valor);}
+      });
+      return url.toString();
+    }catch(e){
+      var qs=window.location.search;
+      return qs?base+(base.indexOf('?')>-1?'&':'?')+qs.slice(1):base;
+    }
+  };
+  var aplicarCheckout=function(el,chave){
+    if(!el||!CHECKOUTS[chave])return;
+    el.setAttribute('href',checkoutComParams(CHECKOUTS[chave]));
+    el.setAttribute('target','_top');
+    el.setAttribute('rel','noopener');
+    el.setAttribute('data-checkout',chave);
+  };
+  document.querySelectorAll('[data-checkout]').forEach(function(el){
+    aplicarCheckout(el,el.getAttribute('data-checkout'));
+  });
+
   var botoes=[].slice.call(document.querySelectorAll('.toggle button'));
   botoes.forEach(function(b){
     b.addEventListener('click',function(){
@@ -973,7 +1003,10 @@ footer p{margin-top:10px}
       var itemFormato=document.querySelector('[data-plano-item-formato]');
       if(itemFormato){itemFormato.textContent=imprimir?'Versão formatada para imprimir em casa + PDF de bolso':'PDF de bolso para celular + versão para imprimir';}
       var botaoPlano=document.querySelector('[data-plano-botao]');
-      if(botaoPlano){botaoPlano.textContent=imprimir?'Quero o Para Imprimir':'Quero o Premium';}
+      if(botaoPlano){
+        botaoPlano.textContent=imprimir?'Quero o Para Imprimir':'Quero o Premium';
+        aplicarCheckout(botaoPlano,imprimir?'imprimir':'premium');
+      }
     });
   });
 

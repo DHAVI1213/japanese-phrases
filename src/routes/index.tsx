@@ -7,7 +7,7 @@ export const Route = createFileRoute("/")({
 
 function Index() {
   useEffect(() => {
-    window.location.replace("/japones/index.html");
+    window.location.replace("/japones/index.html" + window.location.search + window.location.hash);
   }, []);
 
   return (
